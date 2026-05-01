@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/icon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icon/favicon-16x16.png"
+    />
+    <title>بنك الجيل الواعد | مهامي اليومية</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        user-select: none;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Tajawal", "Segoe UI", system-ui, sans-serif;
+        overflow-x: hidden;
+        position: relative;
+        background: linear-gradient(135deg, #ffffff 0%, #f5f7fe 100%);
+      }
+
+      .dynamic-overlay {
+        position: fixed;
+        inset: 0;
+        background: #c8e6df;
+        transition: background 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .coins-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .floating-coin {
+        position: absolute;
+        bottom: -80px;
+        width: 42px;
+        height: 42px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        opacity: 0.65;
+        animation: flyCoin linear infinite;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.08));
+      }
+
+      @keyframes flyCoin {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.75;
+        }
+        85% {
+          opacity: 0.75;
+        }
+        100% {
+          transform: translateY(-120vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .app-container {
+        position: relative;
+        z-index: 15;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px 28px 40px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 28px;
+        background: rgba(255, 255, 255, 0.537);
+        backdrop-filter: blur(20px);
+        border-radius: 80px;
+        padding: 12px 28px;
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.05),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(230, 230, 250, 0.6);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .logo-img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
+        transition: transform 0.2s;
+      }
+      .logo-img:hover {
+        transform: scale(1.03) rotate(1deg);
+      }
+
+      .title h1 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #002cb2, #02b0c7, #0013e6);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .color-theme-btn {
+        background: linear-gradient(
+          135deg,
+          #ff6b8a,
+          #ff8e53,
+          #ffb347,
+          #ffd166,
+          #a0e7a0,
+          #6ec6f5,
+          #c77dff
+        );
+        background-size: 250% 250%;
+        animation: shimmerMove 4s ease infinite;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 60px;
+        font-weight: 800;
+        font-size: 0.9rem;
+        font-family: "Tajawal", sans-serif;
+        color: white;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 245, 200, 0.8);
+      }
+      .color-theme-btn:hover {
+        transform: scale(0.97);
+        filter: brightness(1.02);
+      }
+
+      @keyframes shimmerMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .balance-card {
+        background: linear-gradient(125deg, #fff3cf, #ffeab3);
+        border-radius: 60px;
+        padding: 8px 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+        border: 1px solid #ffe0a3;
+      }
+      .balance-card i {
+        font-size: 1.8rem;
+        color: #e6a017;
+      }
+      .balance-text {
+        font-weight: 800;
+        font-size: 1rem;
+        color: #7a5300;
+      }
+      .balance-amount {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #1f543e;
+        letter-spacing: 1px;
+        direction: ltr;
+        display: inline-block;
+      }
+      .balance-currency {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-right: 5px;
+      }
+
+      .exit-btn,
+      .back-btn {
+        background: rgba(255, 0, 0, 0.381);
+        backdrop-filter: blur(8px);
+        border: none;
+        padding: 10px 28px;
+        border-radius: 60px;
+        font-weight: 800;
+        font-size: 1rem;
+        font-family: "Tajawal", sans-serif;
+        color: #0d0d0da2;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1px solid rgba(200, 90, 70, 0.3);
+      }
+      .exit-btn:hover {
+        background: #d21919;
+        color: white;
+        transform: scale(0.96);
+      }
+      .back-btn {
+        background: rgba(255, 255, 255, 0.55);
+        color: #2c5a42;
+        border-color: rgba(140, 200, 160, 0.5);
+      }
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.85);
+        transform: translateX(5px);
+      }
+
+      .tasks-main-container {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(18px);
+        border-radius: 70px;
+        padding: 32px 38px;
+        box-shadow:
+          0 30px 45px -20px rgba(0, 0, 0, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 245, 0.7);
+        margin-bottom: 28px;
+      }
+
+      .tasks-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        justify-items: center;
+        align-items: stretch;
+      }
+
+      .task-card {
+        width: 100%;
+        max-width: 280px;
+        background: rgba(255, 255, 255, 0);
+        backdrop-filter: blur(12px);
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: 0 16px 28px -10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(255, 245, 205, 0.6);
+        transform-style: preserve-3d;
+      }
+      .task-card:hover {
+        box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.3);
+        transform: translateY(-4px);
+      }
+      .task-card.status-pending {
+        background: rgba(160, 160, 160, 0.55);
+        backdrop-filter: blur(12px);
+        filter: grayscale(0.15);
+        border-color: #aaaaaa;
+      }
+      .task-card.status-approved {
+        background: rgba(65, 140, 85, 0.35);
+        backdrop-filter: blur(12px);
+        border-color: #8bc34a;
+      }
+
+      .card-image-wrapper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background: transparent;
+      }
+      .task-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .task-card:hover .task-img {
+        transform: scale(1.04);
+      }
+
+      .task-info {
+        padding: 12px 14px 8px;
+        background: rgba(250, 248, 240, 0.6);
+        backdrop-filter: blur(4px);
+        border-top: 1px solid rgba(255, 220, 150, 0.5);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .task-name {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: #2d3e2b;
+        padding: 3px 10px;
+        border-radius: 40px;
+      }
+      .reward-stars {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: #ffefbfbb;
+        padding: 3px 12px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+      }
+      .reward-stars i {
+        color: #f5b042;
+        font-size: 0.9rem;
+      }
+      .reward-stars span {
+        font-weight: 900;
+        color: #c46b00;
+        font-size: 1rem;
+      }
+
+      .card-buttons {
+        display: flex;
+        gap: 12px;
+        padding: 12px 14px 16px;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.04);
+      }
+      .status-message {
+        padding: 12px 14px 16px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 40px;
+        margin: 6px 12px 12px;
+        backdrop-filter: blur(4px);
+      }
+      .status-pending .status-message {
+        color: #4a3a1a;
+        background: #fffaecdd;
+      }
+      .status-approved .status-message {
+        color: #1b4d1f;
+        background: #d9ffd9aa;
+      }
+
+      .action-task-btn {
+        flex: 1;
+        font-size: 1rem;
+        font-weight: 800;
+        padding: 8px 0;
+        border: none;
+        border-radius: 60px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        font-family: "Tajawal", sans-serif;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+      }
+      .btn-correct {
+        background: linear-gradient(125deg, #2ecc71, #27ae60);
+        color: white;
+      }
+      .btn-correct:hover {
+        background: linear-gradient(125deg, #27ae60, #2ecc71);
+        transform: scale(0.96);
+      }
+      .btn-wrong {
+        background: linear-gradient(125deg, #e74c3c, #c0392b);
+        color: white;
+      }
+      .btn-wrong:hover {
+        background: linear-gradient(125deg, #c0392b, #e74c3c);
+        transform: scale(0.96);
+      }
+
+      .reward-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(12px);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          visibility 0.3s,
+          opacity 0.3s;
+      }
+      .reward-modal.active {
+        visibility: visible;
+        opacity: 1;
+      }
+      .modal-content {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 245, 200, 0.98),
+          rgba(255, 220, 150, 0.95)
+        );
+        backdrop-filter: blur(20px);
+        border-radius: 48px;
+        max-width: 380px;
+        width: 85%;
+        padding: 20px 20px 28px;
+        text-align: center;
+        border: 2px solid gold;
+        animation: bouncePop 0.4s;
+      }
+      @keyframes bouncePop {
+        0% {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        80% {
+          transform: scale(1.02);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .stars-animation {
+        font-size: 2rem;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+      .stars-animation i {
+        animation: twinkleStar 0.8s infinite alternate;
+      }
+      @keyframes twinkleStar {
+        0% {
+          transform: scale(1);
+          text-shadow: 0 0 5px gold;
+          opacity: 0.7;
+        }
+        100% {
+          transform: scale(1.2);
+          text-shadow: 0 0 20px #ffb300;
+          opacity: 1;
+        }
+      }
+      .modal-message {
+        font-size: 1.3rem;
+        font-weight: 900;
+        color: #b64926;
+        margin: 8px 0 12px;
+      }
+      .video-placeholder video {
+        width: 100%;
+        max-height: 140px;
+        object-fit: cover;
+        border-radius: 24px;
+        margin: 6px 0;
+      }
+      .close-modal-btn {
+        background: #ff9800;
+        border: none;
+        padding: 8px 24px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 800;
+        font-family: "Tajawal", sans-serif;
+        color: white;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+      .toast-wrong {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) scale(0.9);
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(16px);
+        color: #ffdd99;
+        padding: 12px 24px;
+        border-radius: 80px;
+        font-size: 1rem;
+        font-weight: 700;
+        z-index: 2000;
+        text-align: center;
+        white-space: nowrap;
+        opacity: 0;
+        transition: all 0.3s ease;
+        pointer-events: none;
+        border: 1px solid #ffaa66;
+      }
+      .toast-wrong.show {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+      footer {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(6px);
+        padding: 8px 20px;
+        border-radius: 40px;
+        display: inline-block;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 300px;
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #e0e7e6;
+        border-top-color: #2c5a42;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* علامة مميزة للمهام الوهمية */
+      .dummy-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #ff9800;
+        color: white;
+        font-size: 0.7rem;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-weight: bold;
+        z-index: 10;
+      }
+
+      @media (max-width: 1100px) {
+        .tasks-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 850px) {
+        .tasks-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .task-card {
+          max-width: 320px;
+        }
+      }
+      @media (max-width: 580px) {
+        .tasks-grid {
+          grid-template-columns: 1fr;
+        }
+        .tasks-main-container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dynamic-overlay" id="colorOverlay"></div>
+    <div class="coins-layer" id="coinsLayer"></div>
+
+    <div class="app-container">
+      <div class="header">
+        <div class="brand">
+          <img
+            class="logo-img"
+            src="assest/blue-logo.png"
+            alt="شعار بنك الجيل"
+            onerror="this.src = 'assest/logo.png'"
+          />
+          <div class="title"><h1 id="titleGradient">بنك الجيل الواعد</h1></div>
+        </div>
+        <div class="header-actions">
+          <button class="color-theme-btn" id="changeColorBtn">
+            <i class="fas fa-palette"></i> <span>غير اللون</span>
+          </button>
+          <button class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-right"></i> رجوع
+          </button>
+          <div class="balance-card" id="balanceCard">
+            <i class="fas fa-coins" id="balanceIcon"></i>
+            <div class="balance-text" id="balanceLabel">رصيدك :</div>
+            <div class="balance-amount" id="balanceAmount">--</div>
+            <div class="balance-currency" id="balanceCurrency">ريال</div>
+          </div>
+          <button class="exit-btn" id="exitAppBtn">
+            <i class="fas fa-sign-out-alt"></i> خروج
+          </button>
+        </div>
+      </div>
+
+      <div class="tasks-main-container">
+        <div
+          id="loadingSpinner"
+          class="loading-container"
+          style="display: flex"
+        >
+          <div class="spinner"></div>
+          <p style="margin-right: 15px; color: #2c5a42">جاري تحميل المهام...</p>
+        </div>
+        <div class="tasks-grid" id="tasksContainer" style="display: none"></div>
+      </div>
+      <footer id="footerText">
+        <i class="fas fa-star-of-life"></i> أتمنى لك يوماً مليئاً بالإنجازات |
+        <i class="fas fa-smile-wink"></i> بنك الجيل الواعد
+      </footer>
+    </div>
+
+    <div id="rewardModal" class="reward-modal">
+      <div class="modal-content">
+        <div class="stars-animation">
+          <i class="fas fa-star-of-life"></i><i class="fas fa-star"></i
+          ><i class="fas fa-crown"></i><i class="fas fa-star"></i
+          ><i class="fas fa-star-of-life"></i>
+        </div>
+        <div class="modal-message" id="modalMessage"></div>
+        <div class="video-placeholder" id="videoContainer"></div>
+        <button class="close-modal-btn" id="closeModalBtn">✨ إغلاق ✨</button>
+      </div>
+    </div>
+    <div id="toastWrong" class="toast-wrong">
+      لا بأس... حاول غداً! أنا أثق بك 🤍
+    </div>
+
+    <script>
+      (function () {
+        // ======================== API Configuration ========================
+        const API_BASE_URL = "http://promising-generationapi.runasp.net/api";
+
+        // الحصول على childId من الرابط
+        const urlParams = new URLSearchParams(window.location.search);
+        let childId = urlParams.get("id");
+        if (!childId) childId = localStorage.getItem("childId");
+        if (!childId || isNaN(childId)) childId = 1;
+
+        console.log(`📌 Child ID: ${childId}`);
+        localStorage.setItem("childId", childId);
+
+        // ======================== المهام الوهمية (4 مهام مع صور) ========================
+        const DUMMY_TASKS = [
+          {
+            id: -1,
+            title: "الذهاب الى البقالة مع الوالد",
+            imgSrc: "assest/grocery.png",
+            reward: 10,
+            isDummy: true,
+          },
+          {
+            id: -2,
+            title: "اساعد امي باعمال المنزل",
+            imgSrc: "assest/cleaning.png",
+            reward: 15,
+            isDummy: true,
+          },
+          {
+            id: -3,
+            title: "مساعدة اختي بطبخ العشاء",
+            imgSrc: "assest/cooking.png",
+            reward: 20,
+            isDummy: true,
+          },
+          {
+            id: -4,
+            title: "مشاهدة فيديو عن الرياضيات",
+            imgSrc: "assest/watch-video.png",
+            reward: 25,
+            isDummy: true,
+          },
+        ];
+        // ======================== Global Variables ========================
+        let tasksMaster = [...DUMMY_TASKS]; // نبدأ بالمهام الوهمية
+        let tasksStatus = new Map();
+        let userMoney = 0;
+        let childName = "";
+
+        // ======================== API Functions ========================
+        async function apiGet(endpoint) {
+          try {
+            const response = await fetch(`${API_BASE_URL}${endpoint}`);
+            if (!response.ok)
+              throw new Error(`HTTP error! status: ${response.status}`);
+            return await response.json();
+          } catch (error) {
+            console.error(`API GET Error: ${endpoint}`, error);
+            return null;
+          }
+        }
+
+        async function apiPost(endpoint, data = {}) {
+          try {
+            const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            if (!response.ok)
+              throw new Error(`HTTP error! status: ${response.status}`);
+            return await response.json();
+          } catch (error) {
+            console.error(`API POST Error: ${endpoint}`, error);
+            return null;
+          }
+        }
+
+        // دالة PUT جديدة
+        async function apiPut(endpoint, data = {}) {
+          try {
+            const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            if (!response.ok)
+              throw new Error(`HTTP error! status: ${response.status}`);
+            return await response.json();
+          } catch (error) {
+            console.error(`API PUT Error: ${endpoint}`, error);
+            return null;
+          }
+        }
+        // جلب مهام الطفل من API وإضافتها بعد المهام الوهمية
+        async function fetchChildQuests() {
+          try {
+            const result = await apiGet(
+              `/Quests/GetChildQuestsById?childId=${childId}`,
+            );
+
+            if (
+              result?.code === "SUCCESS" &&
+              result?.data &&
+              result.data.length > 0
+            ) {
+              // تحويل مهام API إلى الصيغة المطلوبة (بدون صور، ستكون افتراضية)
+              const apiTasks = result.data.map((quest) => ({
+                id: quest.id,
+                title: quest.title,
+                description: quest.description,
+                reward: quest.amount,
+                status: quest.status,
+                emoji: quest.emoji || "",
+                imgSrc: null, // لا توجد صورة، سنستخدم الصورة الافتراضية
+                isDummy: false,
+              }));
+
+              // إضافة مهام API إلى القائمة (بعد المهام الوهمية)
+              tasksMaster = [...DUMMY_TASKS, ...apiTasks];
+
+              // بناء حالة المهام
+              tasksStatus.clear();
+              tasksMaster.forEach((task) => {
+                let status = "available";
+                if (task.status === 1) status = "pending";
+                if (task.status === 2) status = "approved";
+                tasksStatus.set(task.id, {
+                  status: status,
+                  rewardPaid: task.status === 2,
+                });
+              });
+
+              return true;
+            }
+            return false;
+          } catch (error) {
+            console.error("Error fetching quests:", error);
+            return false;
+          }
+        }
+
+        // جلب بيانات الطفل (الاسم والرصيد)
+        async function fetchChildData() {
+          try {
+            const result = await apiGet(`/Children/${childId}/Get`);
+
+            if (result?.code === "FOUND" && result?.data) {
+              childName = result.data.name;
+              userMoney = result.data.savingsBalance;
+              updateBalanceDisplay();
+              localStorage.setItem("childName", childName);
+              return true;
+            }
+            return false;
+          } catch (error) {
+            console.error("Error fetching child data:", error);
+            return false;
+          }
+        }
+
+        // إكمال المهمة (طلب موافقة)
+        async function completeQuest(questId) {
+          // ✅ المهام الوهمية (id سالب) تحاكي النجاح مباشرة
+          if (questId < 0) {
+            console.log(`🎉 مهمة وهمية (ID: ${questId}) تم إكمالها محلياً`);
+            return { success: true, isDummy: true };
+          }
+
+          try {
+            const result = await apiPut(`/Quests/${questId}/Complete`);
+            console.log(`📡 API Response for task ${questId}:`, result);
+
+            if (result?.code === "SUCCESS") {
+              return { success: true, isDummy: false };
+            } else {
+              // الـ API رجع نجاح ولكن الكود ليس SUCCESS
+              return {
+                success: false,
+                isDummy: false,
+                message: result?.message || "فشل في إكمال المهمة",
+              };
+            }
+          } catch (error) {
+            console.error("Error completing quest:", error);
+            return {
+              success: false,
+              isDummy: false,
+              message: "حدث خطأ في الاتصال بالخادم",
+            };
+          }
+        }
+        // تحديث الرصيد
+        async function refreshChildBalance() {
+          try {
+            const result = await apiGet(`/Children/${childId}/Get`);
+            if (result?.code === "FOUND" && result?.data) {
+              userMoney = result.data.savingsBalance;
+              updateBalanceDisplay();
+            }
+          } catch (error) {
+            console.error("Error refreshing balance:", error);
+          }
+        }
+
+        // ======================== Helper Functions ========================
+        function updateBalanceDisplay() {
+          const balanceAmountEl = document.getElementById("balanceAmount");
+          if (balanceAmountEl) balanceAmountEl.innerText = userMoney;
+        }
+
+        function showToast(msg, duration = 2500) {
+          const toast = document.createElement("div");
+          toast.innerText = msg;
+          toast.style.cssText = `
+                    position:fixed; bottom:30px; left:50%; transform:translateX(-50%);
+                    background:#2c5a42dd; backdrop-filter:blur(12px); color:#fff;
+                    padding:12px 24px; border-radius:60px; z-index:9999;
+                    font-weight:bold; font-family:'Tajawal',sans-serif;
+                    white-space:nowrap; font-size:0.9rem;
+                `;
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), duration);
+        }
+
+        function showWrongToast() {
+          const toast = document.getElementById("toastWrong");
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 2100);
+        }
+
+        function addSparkEffect(e) {
+          const spark = document.createElement("div");
+          spark.innerHTML = "⭐✨";
+          spark.style.cssText = `
+                    position:fixed; left:${e.clientX}px; top:${e.clientY}px; font-size:28px;
+                    pointer-events:none; z-index:9999; opacity:1;
+                    transform:translate(-50%, -50%); transition:all 0.3s;
+                `;
+          document.body.appendChild(spark);
+          setTimeout(() => {
+            spark.style.opacity = "0";
+            spark.style.transform = "translate(-50%, -50%) scale(1.6)";
+            setTimeout(() => spark.remove(), 300);
+          }, 20);
+        }
+
+        function triggerConfettiCanvas() {
+          const canvas = document.createElement("canvas");
+          canvas.style.cssText = `position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;`;
+          document.body.appendChild(canvas);
+          const ctx = canvas.getContext("2d");
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          let particles = [];
+          const colors = [
+            "#f39c12",
+            "#e74c3c",
+            "#2ecc71",
+            "#3498db",
+            "#f1c40f",
+            "#e67e22",
+            "#ff66cc",
+          ];
+          for (let i = 0; i < 150; i++) {
+            particles.push({
+              x: Math.random() * canvas.width,
+              y: canvas.height + Math.random() * 100,
+              size: 4 + Math.random() * 9,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              speedX: (Math.random() - 0.5) * 3,
+              speedY: -5 - Math.random() * 12,
+              rotation: Math.random() * 360,
+              spin: (Math.random() - 0.5) * 12,
+            });
+          }
+          let anim;
+          let start = performance.now();
+          function draw(now) {
+            if (now - start > 3000) {
+              cancelAnimationFrame(anim);
+              canvas.remove();
+              return;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let p of particles) {
+              p.x += p.speedX;
+              p.y += p.speedY;
+              p.rotation += p.spin;
+              if (p.y < -50) p.y = canvas.height + 20;
+              if (p.x > canvas.width + 50) p.x = -50;
+              if (p.x < -50) p.x = canvas.width + 50;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate((p.rotation * Math.PI) / 180);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+              ctx.restore();
+            }
+            anim = requestAnimationFrame(draw);
+          }
+          anim = requestAnimationFrame(draw);
+        }
+
+        function showRewardModalWithVideo(message, withConfetti = true) {
+          const modal = document.getElementById("rewardModal");
+          const modalMsg = document.getElementById("modalMessage");
+          const videoDiv = document.getElementById("videoContainer");
+          modalMsg.innerHTML = message;
+          videoDiv.innerHTML = "";
+          const videoElem = document.createElement("video");
+          videoElem.autoplay = true;
+          videoElem.loop = true;
+          videoElem.muted = true;
+          videoElem.playsInline = true;
+          videoElem.style.width = "100%";
+          videoElem.style.maxHeight = "130px";
+          videoElem.style.borderRadius = "20px";
+          const source = document.createElement("source");
+          source.src = "assest/reward-video.mp4";
+          source.type = "video/mp4";
+          videoElem.appendChild(source);
+          videoDiv.appendChild(videoElem);
+          videoElem
+            .play()
+            .catch((e) => console.log("فيديو تلقائي غير مسموح", e));
+          modal.classList.add("active");
+          setTimeout(() => modal.classList.remove("active"), 8000);
+          if (withConfetti) triggerConfettiCanvas();
+        }
+
+        // ======================== Task Handlers ========================
+        async function handleTaskCorrect(taskId, event) {
+          const task = tasksMaster.find((t) => t.id === taskId);
+          if (!task) return;
+
+          const state = tasksStatus.get(taskId);
+          if (state.status !== "available") {
+            showToast(
+              `⚠️ هذه المهمة ${state.status === "pending" ? "بانتظار الموافقة" : "مكتملة بالفعل"}`,
+              1600,
+            );
+            return;
+          }
+
+          // ✅ المهام الوهمية (id سالب)
+          const isDummyTask = taskId < 0;
+
+          if (isDummyTask) {
+            // ✅ المهمة الوهمية: تظهر رسالة مباشرة بدون API
+            showRewardModalWithVideo(
+              `🌟 أحسنت يا بطل! 🌟<br><br>✨ لقد أكملت المهمة "${task.title}" بنجاح! ✨<br><br>🎁 تمت إضافة ${task.reward} ريال إلى رصيدك فوراً!`,
+              true,
+            );
+
+            // إضافة المكافأة مباشرة للرصيد
+            userMoney += task.reward;
+            updateBalanceDisplay();
+
+            // تغيير الحالة إلى "approved" مباشرة (بدون انتظار موافقة)
+            state.status = "approved";
+            state.rewardPaid = true;
+            tasksStatus.set(taskId, state);
+
+            showToast(`🎉 تمت إضافة ${task.reward} ريال إلى رصيدك!`, 2500);
+            renderAllTasks();
+            if (event) addSparkEffect(event);
+            return;
+          }
+
+          // ✅ المهام الحقيقية من API
+          showRewardModalWithVideo(
+            `🌟 أحسنت يا بطل! 🌟<br><br>⏳ سيتم إضافة ${task.reward} ريال بعد موافقة والديك`,
+            true,
+          );
+
+          const result = await completeQuest(taskId);
+
+          if (result.success) {
+            state.status = "pending";
+            tasksStatus.set(taskId, state);
+            showToast(
+              `✨ تم إرسال طلب إكمال "${task.title}" إلى والديك! ✨`,
+              2500,
+            );
+          } else {
+            const errorMsg =
+              result.message || "حدث خطأ، يرجى المحاولة مرة أخرى";
+            showToast(`❌ ${errorMsg}`, 3000);
+            console.error("Task completion failed:", errorMsg);
+          }
+
+          renderAllTasks();
+          if (event) addSparkEffect(event);
+        }
+        function handleTaskWrong(e) {
+          showWrongToast();
+          if (e) addSparkEffect(e);
+        }
+
+        // ======================== دالة الموافقة (للأهل) ========================
+        // دالة الموافقة من الأهل
+        window.approveTaskByParent = async function (taskId) {
+          const task = tasksMaster.find((t) => t.id === taskId);
+          if (!task) return false;
+
+          // ✅ المهام الوهمية: تمت الموافقة عليها مسبقاً
+          if (taskId < 0) {
+            showToast("⚠️ هذه المهمة وهمية وتمت مكافأتها مسبقاً!", 1500);
+            return false;
+          }
+
+          const state = tasksStatus.get(taskId);
+          if (state.status !== "pending") {
+            showToast("⚠️ هذه المهمة ليست في انتظار الموافقة!", 1500);
+            return false;
+          }
+
+          state.status = "approved";
+          state.rewardPaid = true;
+          tasksStatus.set(taskId, state);
+
+          await refreshChildBalance();
+          showRewardModalWithVideo(
+            `🎉 وافق والديك! حصلت على ${task.reward} ريال 🎉`,
+            true,
+          );
+          renderAllTasks();
+          return true;
+        };
+        // ======================== Render Tasks ========================
+        function getTaskImage(task) {
+          // المهام الوهمية لها صورها الخاصة
+          if (task.isDummy && task.imgSrc) {
+            return task.imgSrc;
+          }
+          // مهام API تستخدم الصورة الافتراضية
+          return "assest/study.jpg";
+        }
+
+        function renderAllTasks() {
+          const container = document.getElementById("tasksContainer");
+          if (!container) return;
+
+          container.innerHTML = "";
+
+          // ✅ تصفية المهام: عرض جميع المهام ما عدا المهام المكتملة (approved)
+          const activeTasks = tasksMaster.filter((task) => {
+            const state = tasksStatus.get(task.id) || {
+              status: "available",
+              rewardPaid: false,
+            };
+            return state.status !== "approved"; // استبعاد المهام المكتملة
+          });
+
+          if (activeTasks.length === 0) {
+            container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px;">🎯 لا توجد مهام حالياً. يمكن لوالديك إضافة مهام جديدة لك!</div>`;
+            return;
+          }
+
+          activeTasks.forEach((task) => {
+            const state = tasksStatus.get(task.id) || {
+              status: "available",
+              rewardPaid: false,
+            };
+            const status = state.status;
+            const isPending = status === "pending";
+            const isApproved = status === "approved";
+            const isDummy = task.isDummy === true;
+            const taskImage = getTaskImage(task);
+
+            const cardDiv = document.createElement("div");
+            cardDiv.className = `task-card ${isPending ? "status-pending" : isApproved ? "status-approved" : ""}`;
+
+            let buttonsHtml = "";
+            if (status === "available") {
+              buttonsHtml = `<div class="card-buttons">
+        <button class="action-task-btn btn-correct" data-id="${task.id}"><i class="fas fa-check-circle"></i> صح</button>
+        <button class="action-task-btn btn-wrong"><i class="fas fa-times-circle"></i> خطأ</button>
+      </div>`;
+            } else {
+              const statusText = isPending
+                ? "🕒 في انتظار موافقة الأهل"
+                : "✓ تمت المكافأة";
+              buttonsHtml = `<div class="status-message"><i class="fas ${isPending ? "fa-hourglass-half" : "fa-check-circle"}"></i> ${statusText}</div>`;
+            }
+
+            cardDiv.innerHTML = `
+      <div class="card-image-wrapper" style="position: relative;">
+        ${isDummy ? '<div class="dummy-badge">🌟 مميزة</div>' : ""}
+        <img class="task-img" src="${taskImage}" alt="مهمة" onerror="this.src='assest/study.jpg'">
+      </div>
+      <div class="task-info">
+        <div class="task-name">${task.title} ${isDummy ? '<span style="color:#ff9800;"> ✨</span>' : ""}</div>
+        <div class="reward-stars"><i class="fas fa-coins"></i><span>${task.reward}</span></div>
+      </div>
+      ${buttonsHtml}
+    `;
+            container.appendChild(cardDiv);
+          });
+
+          // ربط الأحداث
+          document.querySelectorAll(".btn-correct").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const id = parseInt(btn.dataset.id);
+              handleTaskCorrect(id, e);
+            });
+          });
+
+          document.querySelectorAll(".btn-wrong").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              handleTaskWrong(e);
+            });
+          });
+
+          // تأثير Tilt للبطاقات
+          document.querySelectorAll(".task-card").forEach((card) => {
+            card.addEventListener("mousemove", (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 8;
+              const rotateX = ((rect.height / 2 - y) / (rect.height / 2)) * 5;
+              card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(3px)`;
+            });
+            card.addEventListener("mouseleave", () => {
+              card.style.transform =
+                "perspective(700px) rotateX(0deg) rotateY(0deg)";
+              card.style.transition = "transform 0.3s";
+            });
+          });
+        }
+        // ======================== Floating Coins & Theme ========================
+        const coinsContainer = document.getElementById("coinsLayer");
+        const COIN_IMG_URL = "assest/coin-icon.png";
+        for (let i = 0; i < 48; i++) {
+          const coin = document.createElement("div");
+          coin.className = "floating-coin";
+          coin.style.backgroundImage = `url('${COIN_IMG_URL}')`;
+          const size = 22 + Math.random() * 30;
+          coin.style.width = size + "px";
+          coin.style.height = size + "px";
+          coin.style.left = Math.random() * 100 + "%";
+          coin.style.animationDuration = 10 + Math.random() * 20 + "s";
+          coin.style.animationDelay = Math.random() * 14 + "s";
+          coinsContainer.appendChild(coin);
+        }
+
+        // Theme Gallery
+        const themeGallery = [
+          {
+            overlayColor: "#7ec8e0",
+            textTheme: {
+              titleGradient:
+                "linear-gradient(135deg, #002b55, #005c99, #003d6b)",
+              balanceIconColor: "#0077aa",
+              balanceTextColor: "#003355",
+              balanceAmountColor: "#002244",
+              balanceCurrencyColor: "#003355",
+              balanceBg: "linear-gradient(125deg, #d4f0ff, #b8e4f8)",
+              balanceBorderColor: "#90d0f0",
+              footerColor: "#1a4a60",
+            },
+          },
+          {
+            overlayColor: "#D7AE81",
+            textTheme: {
+              titleGradient:
+                "linear-gradient(135deg, #3b1f0b, #5c3b1f, #4a2c10)",
+              balanceIconColor: "#b8863c",
+              balanceTextColor: "#5c3b1f",
+              balanceAmountColor: "#3e2210",
+              balanceCurrencyColor: "#5c3b1f",
+              balanceBg: "linear-gradient(125deg, #faead7, #f5dcc0)",
+              balanceBorderColor: "#ddb88a",
+              footerColor: "#5c3b1f",
+            },
+          },
+          {
+            overlayColor: "#a3e4b7",
+            textTheme: {
+              titleGradient:
+                "linear-gradient(135deg, #0a2e1a, #1e5a2f, #144a20)",
+              balanceIconColor: "#3a8a4a",
+              balanceTextColor: "#1a4a2a",
+              balanceAmountColor: "#0f3a1a",
+              balanceCurrencyColor: "#1a4a2a",
+              balanceBg: "linear-gradient(125deg, #d4f5dc, #b8eac4)",
+              balanceBorderColor: "#90d0a0",
+              footerColor: "#1a4a2a",
+            },
+          },
+          {
+            overlayColor: "#ffb7c5",
+            textTheme: {
+              titleGradient:
+                "linear-gradient(135deg, #4a0a1a, #a82d5a, #6b1a3a)",
+              balanceIconColor: "#c85070",
+              balanceTextColor: "#6b1a3a",
+              balanceAmountColor: "#4a102a",
+              balanceCurrencyColor: "#6b1a3a",
+              balanceBg: "linear-gradient(125deg, #ffe0ea, #ffccda)",
+              balanceBorderColor: "#f0a0b8",
+              footerColor: "#6b1a3a",
+            },
+          },
+          {
+            overlayColor: "#ffe28a",
+            textTheme: {
+              titleGradient:
+                "linear-gradient(135deg, #3a2a00, #6a4a00, #5a3a00)",
+              balanceIconColor: "#c0a000",
+              balanceTextColor: "#5a4200",
+              balanceAmountColor: "#3a2a00",
+              balanceCurrencyColor: "#5a4200",
+              balanceBg: "linear-gradient(125deg, #fff8d0, #ffefb0)",
+              balanceBorderColor: "#e0c860",
+              footerColor: "#5a4200",
+            },
+          },
+        ];
+        let currentThemeIndex = 0;
+        const colorOverlay = document.getElementById("colorOverlay");
+        const titleGradientEl = document.getElementById("titleGradient");
+        const balanceIconEl = document.getElementById("balanceIcon");
+        const balanceLabelEl = document.getElementById("balanceLabel");
+        const balanceAmountEl = document.getElementById("balanceAmount");
+        const balanceCurrencyEl = document.getElementById("balanceCurrency");
+        const balanceCardEl = document.getElementById("balanceCard");
+        const footerEl = document.getElementById("footerText");
+
+        function applyTextTheme(theme) {
+          if (titleGradientEl) {
+            titleGradientEl.style.background = theme.titleGradient;
+            titleGradientEl.style.backgroundClip = "text";
+            titleGradientEl.style.webkitBackgroundClip = "text";
+            titleGradientEl.style.color = "transparent";
+          }
+          if (balanceIconEl) balanceIconEl.style.color = theme.balanceIconColor;
+          if (balanceLabelEl)
+            balanceLabelEl.style.color = theme.balanceTextColor;
+          if (balanceAmountEl)
+            balanceAmountEl.style.color = theme.balanceAmountColor;
+          if (balanceCurrencyEl)
+            balanceCurrencyEl.style.color = theme.balanceCurrencyColor;
+          if (balanceCardEl) {
+            balanceCardEl.style.background = theme.balanceBg;
+            balanceCardEl.style.borderColor = theme.balanceBorderColor;
+          }
+          if (footerEl) footerEl.style.color = theme.footerColor;
+        }
+
+        function changeColorTheme() {
+          currentThemeIndex = (currentThemeIndex + 1) % themeGallery.length;
+          const newTheme = themeGallery[currentThemeIndex];
+          colorOverlay.style.backgroundColor = newTheme.overlayColor;
+          applyTextTheme(newTheme.textTheme);
+        }
+
+        document
+          .getElementById("changeColorBtn")
+          .addEventListener("click", changeColorTheme);
+        colorOverlay.style.backgroundColor = themeGallery[0].overlayColor;
+        applyTextTheme(themeGallery[0].textTheme);
+
+        // ======================== Navigation ========================
+        document.getElementById("backBtn")?.addEventListener("click", () => {
+          window.location.href = `child-dashboard.html?id=${childId}`;
+        });
+        document.getElementById("exitAppBtn")?.addEventListener("click", () => {
+          window.location.href = `child-dashboard.html?id=${childId}`;
+        });
+
+        const modal = document.getElementById("rewardModal");
+        const closeModal = () => {
+          modal.classList.remove("active");
+        };
+        document
+          .getElementById("closeModalBtn")
+          ?.addEventListener("click", closeModal);
+        modal?.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+
+        // ======================== Initialize App ========================
+        async function init() {
+          const spinner = document.getElementById("loadingSpinner");
+          const container = document.getElementById("tasksContainer");
+
+          // تهيئة حالة المهام الوهمية
+          DUMMY_TASKS.forEach((task) => {
+            tasksStatus.set(task.id, {
+              status: "available",
+              rewardPaid: false,
+            });
+          });
+
+          await Promise.all([fetchChildQuests(), fetchChildData()]);
+
+          if (spinner) spinner.style.display = "none";
+          if (container) container.style.display = "grid";
+
+          renderAllTasks();
+          updateBalanceDisplay();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>

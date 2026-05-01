@@ -1,0 +1,41 @@
+blue-old-logo.png          →  blue-old-logo.png
+blue-boy.png           →  blue-boy.png
+orange-girl.png        →  orange-girl.png
+green-boy.png          →  green-boy.png
+pink-girl.png          →  pink-girl.png
+yellow-boy.png           →  yellow-boy.png
+logo6.png            →  logo6.png
+task-icon.png             →  task-icon.png
+goal-icon.png               →  goal-icon.png
+coin-icon.png               →  coin-icon.png
+mony copy.png          →  coin-icon-copy.png
+grocery.png            →  grocery.png
+cleaning.png             →  cleaning.png
+cooking.png           →  cooking.png
+watch-video.png       →  watch-video.png
+kitchen.png             →  kitchen.png
+study.jpg            →  study.jpg
+طبخ.jpg                →  cooking-placeholder.jpg
+ايباد.png              →  ipad.png
+smart-watch.png          →  smart-watch.png
+laptop.png            →  laptop.png
+lamp.png              →  lamp.png
+guitar.png              →  guitar.png
+prizes.png              →  prizes.png
+football.png                →  football.png
+headset.png              →  headset.png
+bicycle.png            →  bicycle.png
+cycle.png              →  cycle.png
+win.png                →  win.png
+صح.png                 →  correct.png
+               →  
+قصص.png                →  stories.png
+محفظة.png              →  wallet.png
+مال ونقود.png          →  money.png
+فيديو الجائزة.mp4      →  reward-video.mp4
+old-logo.png               →  old-old-logo.png
+background.png                →  background.png
+art.png                →  art-icon.png
+ai-icon.png                 →  ai-icon.png
+AI copy.png            →  ai-icon-copy.png
+1777473403514.png      →  child-avatar.png
